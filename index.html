@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Hub - Projects</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-surface: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-primary: #00ff88;
+            --border-color: #2a2a2a;
+            --font-main: 'Inter', 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .project-card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .project-card .status-tag {
+            display: inline-block;
+            background-color: #333;
+            color: var(--accent-primary);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: auto; /* Pushes to the bottom */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Planning Hub</h1>
+        <div class="project-grid" id="project-list">
+            <!-- Project cards will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        async function fetchAndRenderProjects() {
+            try {
+                const response = await fetch('data/projects_list.md');
+                const markdown = await response.text();
+                const projects = parseMarkdownTable(markdown);
+                renderProjectCards(projects);
+            } catch (error) {
+                console.error('Failed to fetch or render projects:', error);
+                document.getElementById('project-list').innerHTML = '<p style="color: var(--text-secondary);">프로젝트 목록을 불러오지 못했습니다.</p>';
+            }
+        }
+
+        function parseMarkdownTable(markdown) {
+            const lines = markdown.trim().split('\n');
+            if (lines.length < 2) return [];
+
+            const headerLine = lines[0];
+            const headers = headerLine.split('|').map(h => h.trim().toLowerCase().replace(/\s/g, '_')).filter(h => h);
+            if (headers.length === 0) return [];
+
+            const dataLines = lines.slice(2);
+            const projects = [];
+
+            dataLines.forEach(line => {
+                const values = line.split('|').map(v => v.trim()).filter(v => v);
+                if (values.length === headers.length) {
+                    const project = {};
+                    headers.forEach((header, index) => {
+                        project[header] = values[index];
+                    });
+                    projects.push(project);
+                }
+            });
+            return projects;
+        }
+
+        function renderProjectCards(projects) {
+            const projectListDiv = document.getElementById('project-list');
+            projectListDiv.innerHTML = ''; // Clear existing content
+
+            projects.forEach(project => {
+                if (!project.id) return; // Skip if no ID
+
+                const card = document.createElement('a');
+                // New URL format with query parameter
+                card.href = `./projects/dashboard.html?project=${project.id}`; 
+                card.classList.add('project-card');
+
+                card.innerHTML = `
+                    <h2>${project.project_name}</h2>
+                    <p>최종 업데이트: ${project.last_updated}</p>
+                    <span class="status-tag">${project.status}</span>
+                `;
+                projectListDiv.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchAndRenderProjects);
+    </script>
+</body>
+</html>

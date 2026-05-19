@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Wireframe Viewer</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-surface: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-primary: #00ff88;
+            --border-color: #2a2a2a;
+            --font-main: 'Inter', 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            background-color: var(--bg-surface);
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 24px; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
+        .nav-link:hover { color: var(--text-primary); }
+        
+        .header-info { display: flex; gap: 20px; font-size: 12px; color: var(--text-secondary); }
+        .header-info span { background-color: var(--border-color); padding: 4px 8px; border-radius: 4px; }
+
+        .main-container { display: flex; flex-grow: 1; height: calc(100vh - 56px); }
+        
+        .page-sidebar { width: 280px; border-right: 1px solid var(--border-color); padding: 20px; overflow-y: auto; flex-shrink: 0; }
+        .page-sidebar h2 { font-size: 16px; margin-bottom: 15px; }
+        .page-list-item { display: block; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; cursor: pointer; transition: background-color 0.2s; font-size: 14px; }
+        .page-list-item:hover { background-color: var(--bg-surface); }
+        .page-list-item.active { background-color: #0164F9; color: #fff; }
+
+        .canvas-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: auto; background-color: #000; position: relative; }
+        #canvas { padding: 40px; width: 100%; }
+        .screen-container { border: 2px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+        .screen-header { background-color: var(--bg-surface); padding: 15px 20px; font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--border-color); }
+        .screen-content { position: relative; overflow: hidden; }
+
+        #hotspot-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .hotspot-btn { pointer-events: all; position: absolute; width: 28px; height: 28px; border-radius: 50%; background-color: rgba(0, 255, 136, 0.8); color: var(--bg-primary); font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); transition: all 0.2s ease; z-index: 1000; transform: translate(-50%, -50%); }
+        .hotspot-btn:hover { transform: translate(-50%, -50%) scale(1.2); }
+        .hotspot-btn.highlighted { background-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--bg-surface), 0 0 0 6px var(--accent-primary); transform: translate(-50%, -50%) scale(1.2); }
+
+        .spec-panel { width: 450px; flex-shrink: 0; background-color: var(--bg-surface); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .spec-content-wrapper { padding: 24px; overflow-y: auto; flex-grow: 1; }
+        .spec-section { padding: 10px; margin: 0 -10px 15px -10px; border-radius: 8px; transition: background-color 0.2s ease, border-color 0.2s ease; border: 1px solid transparent; cursor: pointer; }
+        .spec-section:hover { background-color: rgba(0, 255, 136, 0.05); }
+        .spec-section.highlighted { background-color: rgba(0, 255, 136, 0.15); border-color: var(--accent-primary); }
+	/* --- Multi-view 추가 스타일 --- */
+        .page-section { margin-bottom: 80px; position: relative; scroll-margin-top: 40px; }
+        .page-meta-card {
+            background-color: #161B22; border: 1px solid var(--border-color);
+            border-radius: 8px 8px 0 0; padding: 15px 20px; border-bottom: none;
+        }
+        .meta-top { margin-bottom: 12px; font-size: 15px; font-weight: 600; color: #58a6ff; }
+        .meta-bottom { display: flex; gap: 15px; font-size: 12px; color: var(--text-secondary); }
+        .meta-badge { background-color: #21262d; padding: 4px 8px; border-radius: 4px; border: 1px solid #30363d; }
+        
+        /* 캔버스와 명세 영역이 동시에 스크롤 되도록 변경 */
+        .canvas-wrapper { scroll-behavior: smooth; }
+        .spec-content-wrapper { scroll-behavior: smooth; }
+        .spec-page-section { margin-bottom: 80px; padding-bottom: 40px; border-bottom: 1px dashed var(--border-color); scroll-margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header class="header-bar">
+        <div class="nav-links">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="#" id="dashboard-link" class="nav-link">Dashboard</a>
+        </div>
+        <div class="header-info">
+            <span id="info-state">State: -</span>
+            <span id="info-depth">Depth: -</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="page-sidebar" id="page-sidebar"></div>
+        <div class="canvas-wrapper">
+            <div id="canvas"></div>
+            <div id="hotspot-layer"></div>
+        </div>
+        <aside class="spec-panel">
+            <div class="spec-content-wrapper" id="spec-content-wrapper"></div>
+        </aside>
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', async () => {
+            const specWrapperEl = document.getElementById('spec-content-wrapper');
+            const dashboardLinkEl = document.getElementById('dashboard-link');
+            const canvasEl = document.getElementById('canvas');
+            const hotspotLayerEl = document.getElementById('hotspot-layer');
+            const pageSidebarEl = document.getElementById('page-sidebar');
+
+            let screens = [];
+            let resizeObserver;
+
+            // URL 파라미터 확인 (기존 동일)
+            const params = new URLSearchParams(window.location.search);
+            const projectId = params.get('project');
+            if (!projectId) {
+                document.querySelector('.main-container').innerHTML = '<div style="padding:40px; text-align:center;"><p style="color: #ff4d4d;">URL에 ?project=ID 파라미터가 필요합니다.</p></div>';
+                return;
+            }
+            dashboardLinkEl.href = `./dashboard.html?project=${projectId}`;
+            document.title = `${projectId} - Wireframe Viewer`;
+
+            try {
+                const response = await fetch(`./${projectId}/specs/ui_spec.md`);
+                if (!response.ok) throw new Error(`File not found`);
+                const markdown = await response.text();
+                
+                screens = parseSpecFile(markdown);
+                renderPageList(screens);
+                renderAllPages(screens); // 단일 렌더링 대신 전체 렌더링 실행
+                setupScrollSpy(); // 스크롤 시 사이드바 활성화 연동
+
+            } catch (error) {
+                console.error('Error:', error);
+                canvasEl.innerHTML = `<p style="color: #ff4d4d;">UI 명세 파일을 불러오지 못했습니다.</p>`;
+            }
+
+            function parseSpecFile(markdown) {
+                const normalizedMarkdown = markdown.replace(/\r\n/g, '\n');
+                const lines = normalizedMarkdown.split('\n');
+                const pages = [];
+                let currentPage = null;
+
+                for (const line of lines) {
+                    if (line.trim().startsWith('# ')) {
+                        if (currentPage) pages.push(currentPage);
+                        currentPage = { title: line.replace(/^#\s*/, '').trim(), rawLines: [] };
+                    } else if (currentPage) {
+                        currentPage.rawLines.push(line);
+                    }
+                }
+                if (currentPage) pages.push(currentPage);
+
+                pages.forEach((page, index) => {
+                    const content = page.rawLines.join('\n');
+                    page.id = `page-${index}`; // 심플하게 인덱스로 ID 부여
+                    
+                    // 메타데이터 정밀 추출 (Condition, Depth, Role, Action)
+                    const extractMeta = (keyword) => {
+                        const regex = new RegExp(`\\*\\*${keyword}:\\*\\*\\s*([^|\\n]*)`, 'i');
+                        const match = content.match(regex);
+                        return match ? match[1].trim() : '-';
+                    };
+                    
+                    page.condition = extractMeta('Condition') !== '-' ? extractMeta('Condition') : extractMeta('State'); // 하위 호환성
+                    page.depth = extractMeta('Depth');
+                    page.role = extractMeta('Role');
+                    page.action = extractMeta('Action');
+                    
+                    // HTML 및 정책 추출
+                    const htmlRegex = /```html\s*([\s\S]*?)```/i;
+                    const htmlMatch = content.match(htmlRegex);
+                    page.html = htmlMatch ? htmlMatch[1].trim() : '';
+                    
+                    let description = content;
+                    if (htmlMatch) description = description.replace(htmlMatch[0], '');
+                    // 메타데이터 줄 통째로 삭제 (디스크립션 창 정리)
+                    description = description.replace(/.*\*\*(State|Condition|Depth|Role|Action):\*\*.*\n?/ig, '');
+                    description = description.replace(/##\s*UI Rendering\s*\n?/ig, '');
+                    page.description = description.trim();
+                });
+                return pages;
+            }
+
+            // [변경점 1] 사이드바 렌더링 (클릭 시 스무스 스크롤 이동)
+            function renderPageList(screens) {
+                pageSidebarEl.innerHTML = `<h2>페이지 목록</h2>`;
+                screens.forEach((screen, index) => {
+                    const item = document.createElement('a');
+                    item.className = 'page-list-item';
+                    item.dataset.pageId = screen.id;
+                    item.textContent = screen.title;
+                    item.onclick = (e) => {
+                        e.preventDefault();
+                        // 캔버스와 명세 패널 모두 해당 위치로 스크롤
+                        document.getElementById(`ui-${screen.id}`).scrollIntoView({ behavior: 'smooth' });
+                        document.getElementById(`spec-${screen.id}`).scrollIntoView({ behavior: 'smooth' });
+                    };
+                    pageSidebarEl.appendChild(item);
+                });
+            }
+
+            // [변경점 2] 전체 페이지 무한 스크롤 형태로 렌더링
+            function renderAllPages(screens) {
+                canvasEl.innerHTML = '';
+                specWrapperEl.innerHTML = '';
+                hotspotLayerEl.innerHTML = '';
+
+                screens.forEach(screen => {
+                    // 1. UI 캔버스 영역 렌더링
+                    const uiSection = document.createElement('div');
+                    uiSection.className = 'page-section';
+                    uiSection.id = `ui-${screen.id}`;
+                    
+                    let contentHtml = screen.html || `<div style="padding: 40px; text-align: center; color: var(--text-secondary);">UI Preview not available.</div>`;
+                    
+                    uiSection.innerHTML = `
+                        <div class="page-meta-card">
+                            <div class="meta-top">✨ 조건: ${screen.condition}</div>
+                            <div class="meta-bottom">
+                                <span class="meta-badge">📍 ${screen.depth}</span>
+                                <span class="meta-badge">👤 ${screen.role}</span>
+                                <span class="meta-badge">⚡ ${screen.action}</span>
+                            </div>
+                        </div>
+                        <div class="screen-container">
+                            <div class="screen-content">${contentHtml}</div>
+                        </div>
+                    `;
+                    canvasEl.appendChild(uiSection);
+
+// 2. 우측 명세 패널 렌더링
+                    const specSection = document.createElement('div');
+                    specSection.className = 'spec-page-section';
+                    specSection.id = `spec-${screen.id}`;
+                    
+                    // 마크다운 원본의 'Detailed Policy'를 'Description'으로 즉석 치환
+                    const processedDescription = screen.description.replace(/##\s*Detailed Policy/ig, '## Description');
+                    
+                    // 제목 밑에 속성(메타데이터)을 깔끔한 박스 형태로 추가
+                    specSection.innerHTML = `
+                        <h2 style="margin-bottom: 12px; font-size: 20px;">${screen.title}</h2>
+                        <div style="margin-bottom: 24px; padding: 12px 16px; background-color: #21262d; border-radius: 6px; border: 1px solid #30363d; font-size: 13px; line-height: 1.6;">
+                            <div style="color: #58a6ff; font-weight: 600; margin-bottom: 4px;">✨ 조건: ${screen.condition}</div>
+                            <div style="display: flex; gap: 15px; color: #8b949e;">
+                                <span>📍 ${screen.depth}</span>
+                                <span>👤 ${screen.role}</span>
+                                <span>⚡ ${screen.action}</span>
+                            </div>
+                        </div>
+                        ${marked.parse(processedDescription)}
+                    `;
+                    specWrapperEl.appendChild(specSection);
+                });
+
+                // 파싱된 명세 섹션(h3)에 인터랙션 적용
+                processSpecSections();
+                
+                // 핫스팟 업데이트 (모든 렌더링이 끝난 후 실행)
+                setTimeout(() => {
+                    updateAllHotspots();
+                }, 100);
+            }
+
+            // [변경점 3] 모든 페이지의 핫스팟 렌더링
+            function updateAllHotspots() {
+                hotspotLayerEl.innerHTML = '';
+                document.querySelectorAll('.screen-container').forEach(container => {
+                    const hotspotTargets = container.querySelectorAll('[data-hotspot]');
+                    hotspotTargets.forEach(targetEl => {
+                        const id = targetEl.dataset.hotspot;
+                        const btn = document.createElement('button');
+                        btn.className = 'hotspot-btn';
+                        btn.dataset.id = id;
+                        btn.textContent = id;
+                        hotspotLayerEl.appendChild(btn);
+                    });
+                });
+
+                if (resizeObserver) resizeObserver.disconnect();
+                resizeObserver = new ResizeObserver(updateHotspotPositions);
+                resizeObserver.observe(document.querySelector('.canvas-wrapper'));
+                updateHotspotPositions();
+            }
+
+            function updateHotspotPositions() {
+                const canvasRect = canvasEl.getBoundingClientRect();
+                document.querySelectorAll('.screen-container [data-hotspot]').forEach(targetEl => {
+                    const id = targetEl.dataset.hotspot;
+                    const hotspotBtn = hotspotLayerEl.querySelector(`.hotspot-btn[data-id="${id}"]`);
+                    if (hotspotBtn) {
+                        const targetRect = targetEl.getBoundingClientRect();
+                        const top = (targetRect.top - canvasRect.top) + (targetRect.height / 2);
+                        const left = (targetRect.left - canvasRect.left) + (targetRect.width / 2);
+                        hotspotBtn.style.top = `${top}px`;
+                        hotspotBtn.style.left = `${left}px`;
+                    }
+                });
+            }
+
+            // [추가 기능] 스크롤 시 사이드바 현재 위치 활성화 (Scroll Spy)
+            function setupScrollSpy() {
+                const canvasWrapper = document.querySelector('.canvas-wrapper');
+                canvasWrapper.addEventListener('scroll', () => {
+                    let currentId = '';
+                    document.querySelectorAll('.page-section').forEach(section => {
+                        const sectionTop = section.offsetTop - canvasWrapper.offsetTop;
+                        if (canvasWrapper.scrollTop >= sectionTop - 100) {
+                            currentId = section.id.replace('ui-', '');
+                        }
+                    });
+                    
+                    document.querySelectorAll('.page-list-item').forEach(el => el.classList.remove('active'));
+                    const activeItem = document.querySelector(`.page-list-item[data-page-id="${currentId}"]`);
+                    if (activeItem) activeItem.classList.add('active');
+                });
+            }
+
+function processSpecSections() {
+                specWrapperEl.querySelectorAll('h3').forEach(h3 => {
+                    const match = h3.textContent.match(/\[(\d+)\]/);
+                    if (match) {
+                        const id = match[1];
+                        const section = document.createElement('div');
+                        section.id = `spec-item-${id}`; // 위치 추적을 위한 고유 ID (복구됨)
+                        section.className = 'spec-section';
+                        section.dataset.id = id;
+                        h3.parentNode.insertBefore(section, h3);
+                        section.appendChild(h3);
+                        let next = section.nextSibling;
+                        while (next && !/^(H[1-3])$/.test(next.nodeName)) {
+                            section.appendChild(next);
+                            next = section.nextSibling;
+                        }
+                    }
+                });
+            }
+
+            // [복구됨] 상호작용 하이라이트 및 스크롤 함수
+            function highlightAndScroll(id) {
+                // 기존 하이라이트 초기화
+                document.querySelectorAll('.hotspot-btn.highlighted, .spec-section.highlighted').forEach(el => el.classList.remove('highlighted'));
+                
+                const specElement = document.getElementById(`spec-item-${id}`);
+                const hotspotElement = hotspotLayerEl.querySelector(`.hotspot-btn[data-id="${id}"]`);
+
+                // 우측 명세 패널 스크롤 및 하이라이트
+                if (specElement) {
+                    specElement.classList.add('highlighted');
+                    specElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                // 좌측 캔버스 스크롤 및 하이라이트
+                if (hotspotElement) {
+                    hotspotElement.classList.add('highlighted');
+                    hotspotElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            // [복구됨] 클릭 이벤트 리스너
+            hotspotLayerEl.addEventListener('click', e => {
+                const hotspotBtn = e.target.closest('.hotspot-btn');
+                if (hotspotBtn) highlightAndScroll(hotspotBtn.dataset.id);
+            });
+
+            specWrapperEl.addEventListener('click', e => {
+                const specSection = e.target.closest('.spec-section');
+                if (specSection) highlightAndScroll(specSection.dataset.id);
+            });
+        });
+    </script>
+</body>
+</html>
