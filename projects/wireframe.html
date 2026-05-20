@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Wireframe Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         :root {
@@ -42,9 +43,6 @@
         .nav-links { display: flex; align-items: center; gap: 24px; }
         .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
         .nav-link:hover { color: var(--text-primary); }
-        
-        .header-info { display: flex; gap: 20px; font-size: 12px; color: var(--text-secondary); }
-        .header-info span { background-color: var(--border-color); padding: 4px 8px; border-radius: 4px; }
 
         .main-container { display: flex; flex-grow: 1; height: calc(100vh - 56px); }
         
@@ -53,12 +51,60 @@
         .page-list-item { display: block; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; cursor: pointer; transition: background-color 0.2s; font-size: 14px; }
         .page-list-item:hover { background-color: var(--bg-surface); }
         .page-list-item.active { background-color: #0164F9; color: #fff; }
+        /* 1. 래퍼에서 가로 스크롤을 허용하여 UI 찌그러짐 방지 */
+        .page-section { 
+            margin-bottom: 80px; 
+            position: relative; 
+            scroll-margin-top: 40px; 
+            overflow-x: auto; 
+        }
 
         .canvas-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: auto; background-color: #000; position: relative; }
         #canvas { padding: 40px; width: 100%; }
-        .screen-container { border: 2px solid var(--border-color); border-radius: 12px; overflow: hidden; }
-        .screen-header { background-color: var(--bg-surface); padding: 15px 20px; font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--border-color); }
-        .screen-content { position: relative; overflow: hidden; }
+/* 2. 스크린 컨테이너 (실제 브라우저 창처럼 디자인) */
+.screen-container { 
+            border: 1px solid #30363d; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            background-color: #ffffff; /* 화면 내부는 흰색 배경으로 리셋 (다크모드 간섭 방지) */
+            color: #1a1a1a; /* 텍스트도 기본 검정으로 리셋 */
+            min-width: 1024px; /* 핵심 1: 아무리 창이 좁아져도 데스크탑 최소 너비 보장 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 3. 브라우저 상단 헤더 (Mac OS 신호등 스타일 적용) */
+        .screen-header { 
+            background-color: #21262d; 
+            color: #adbac7; 
+            padding: 12px 16px; 
+            font-size: 13px; 
+            font-weight: 500; 
+            border-bottom: 1px solid #30363d; 
+            display: flex; 
+            align-items: center; 
+        }
+        .screen-header::before {
+            content: '';
+            display: inline-block;
+            width: 52px; height: 12px;
+            /* Mac OS 스타일의 빨강, 노랑, 초록 버튼 */
+            background-image: radial-gradient(circle, #ff5f56 6px, transparent 6px),
+                              radial-gradient(circle, #ffbd2e 6px, transparent 6px),
+                              radial-gradient(circle, #27c93f 6px, transparent 6px);
+            background-size: 12px 12px;
+            background-position: 0 center, 20px center, 40px center;
+            background-repeat: no-repeat;
+            margin-right: 15px;
+        }
+
+        /* 4. 실제 화면 컨텐츠 영역 */
+        .screen-content { 
+            position: relative; 
+            aspect-ratio: 16 / 9; /* 핵심 2: 대시보드 황금 비율 16:9 강제 유지 */
+            width: 100%; 
+            overflow: auto; /* 내용이 세로로 길어지면 내부에서 스크롤 생성 */
+        }
+
 
         #hotspot-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
         .hotspot-btn { pointer-events: all; position: absolute; width: 28px; height: 28px; border-radius: 50%; background-color: rgba(0, 255, 136, 0.8); color: var(--bg-primary); font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); transition: all 0.2s ease; z-index: 1000; transform: translate(-50%, -50%); }
@@ -84,6 +130,44 @@
         .canvas-wrapper { scroll-behavior: smooth; }
         .spec-content-wrapper { scroll-behavior: smooth; }
         .spec-page-section { margin-bottom: 80px; padding-bottom: 40px; border-bottom: 1px dashed var(--border-color); scroll-margin-top: 40px; }
+
+        /* --- Overview & Changelog 모달 스타일 --- */
+        .btn-changelog {
+            width: 100%; padding: 12px; margin-bottom: 24px;
+            background-color: #238636; color: #ffffff; border: none;
+            border-radius: 6px; font-weight: 600; font-size: 14px;
+            cursor: pointer; transition: background-color 0.2s;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn-changelog:hover { background-color: #2ea043; }
+
+        #overview-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(10, 10, 10, 0.95); backdrop-filter: blur(5px);
+            z-index: 2000; display: none; flex-direction: column; align-items: center;
+            overflow-y: auto; padding: 60px 20px; opacity: 0; transition: opacity 0.3s ease;
+        }
+        #overview-layer.active { display: flex; opacity: 1; }
+        
+        .overview-content {
+            width: 100%; max-width: 800px; background-color: var(--bg-surface);
+            padding: 50px; border-radius: 12px; border: 1px solid var(--border-color);
+            line-height: 1.6; color: var(--text-primary); position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .overview-content h1 { font-size: 28px; color: #58a6ff; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .overview-content h2 { font-size: 20px; margin-top: 30px; margin-bottom: 15px; color: #ffffff; }
+        .overview-content h3 { font-size: 16px; margin-top: 20px; margin-bottom: 10px; color: #adbac7; }
+        .overview-content ul { margin-left: 20px; margin-bottom: 20px; color: var(--text-secondary); }
+        .overview-content li { margin-bottom: 6px; }
+        
+        .close-overview {
+            position: absolute; top: 20px; right: 30px; background: none; 
+            border: 1px solid var(--border-color); color: var(--text-secondary); 
+            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; 
+            background-color: var(--bg-primary); transition: all 0.2s;
+        }
+        .close-overview:hover { color: #fff; border-color: #fff; }
     </style>
 </head>
 <body>
@@ -92,21 +176,22 @@
             <a href="../index.html" class="nav-link">Home</a>
             <a href="#" id="dashboard-link" class="nav-link">Dashboard</a>
         </div>
-        <div class="header-info">
-            <span id="info-state">State: -</span>
-            <span id="info-depth">Depth: -</span>
-        </div>
     </header>
 
     <main class="main-container">
         <div class="page-sidebar" id="page-sidebar"></div>
         <div class="canvas-wrapper">
             <div id="canvas"></div>
-            <div id="hotspot-layer"></div>
         </div>
         <aside class="spec-panel">
             <div class="spec-content-wrapper" id="spec-content-wrapper"></div>
         </aside>
+        <div id="overview-layer">
+            <div class="overview-content">
+                <button class="close-overview" id="btn-close-overview">✕ 닫기</button>
+                <div id="overview-markdown-content"></div>
+            </div>
+        </div>
     </main>
 
     <script>
@@ -116,6 +201,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const canvasEl = document.getElementById('canvas');
             const hotspotLayerEl = document.getElementById('hotspot-layer');
             const pageSidebarEl = document.getElementById('page-sidebar');
+            const overviewLayerEl = document.getElementById('overview-layer');
+            const overviewMarkdownContentEl = document.getElementById('overview-markdown-content');
+            const btnCloseOverview = document.getElementById('btn-close-overview');
 
             let screens = [];
             let resizeObserver;
@@ -192,9 +280,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return pages;
             }
 
-            // [변경점 1] 사이드바 렌더링 (클릭 시 스무스 스크롤 이동)
+// [변경점 1] 사이드바 렌더링 (버튼명 수정)
             function renderPageList(screens) {
-                pageSidebarEl.innerHTML = `<h2>페이지 목록</h2>`;
+                // 사이드바 최상단에 업데이트 이력 버튼 추가
+                pageSidebarEl.innerHTML = `
+                    <button class="btn-changelog" id="btn-show-overview">🚀 업데이트 & 수정 이력</button>
+                    <h2>페이지 목록</h2>
+                `;
+                
+                // 모달 띄우기 이벤트 연동
+                document.getElementById('btn-show-overview').addEventListener('click', loadAndShowOverview);
+
                 screens.forEach((screen, index) => {
                     const item = document.createElement('a');
                     item.className = 'page-list-item';
@@ -202,7 +298,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                     item.textContent = screen.title;
                     item.onclick = (e) => {
                         e.preventDefault();
-                        // 캔버스와 명세 패널 모두 해당 위치로 스크롤
                         document.getElementById(`ui-${screen.id}`).scrollIntoView({ behavior: 'smooth' });
                         document.getElementById(`spec-${screen.id}`).scrollIntoView({ behavior: 'smooth' });
                     };
@@ -210,14 +305,39 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
 
-            // [변경점 2] 전체 페이지 무한 스크롤 형태로 렌더링
+// changelog.md 파일을 파싱해서 모달에 띄우는 함수
+async function loadAndShowOverview() {
+                try {
+                    const response = await fetch(`./${projectId}/specs/changelog.md`);
+                    if (!response.ok) throw new Error('File not found');
+                    const markdown = await response.text();
+                    
+                    overviewMarkdownContentEl.innerHTML = marked.parse(markdown);
+                    overviewLayerEl.classList.add('active');
+                } catch (error) {
+                    overviewMarkdownContentEl.innerHTML = `
+                        <h1 style="color: #ff4d4d;">이력 파일을 찾을 수 없습니다</h1>
+                        <p>specs 폴더(<code>${projectId}</code>/specs) 안에 <code>changelog.md</code> 파일이 존재하는지 확인해 주세요.</p>
+                    `;
+                    overviewLayerEl.classList.add('active');
+                }
+            }
+
+            // 모달 닫기 이벤트
+            btnCloseOverview.addEventListener('click', () => {
+                overviewLayerEl.classList.remove('active');
+            });
+            // 배경 클릭 시 모달 닫기
+            overviewLayerEl.addEventListener('click', (e) => {
+                if (e.target === overviewLayerEl) overviewLayerEl.classList.remove('active');
+            });
+// [변경점 2] 전체 페이지 무한 스크롤 형태로 렌더링
             function renderAllPages(screens) {
                 canvasEl.innerHTML = '';
                 specWrapperEl.innerHTML = '';
-                hotspotLayerEl.innerHTML = '';
+                // hotspotLayerEl.innerHTML = ''; (이제 전역 레이어는 사용하지 않음)
 
                 screens.forEach(screen => {
-                    // 1. UI 캔버스 영역 렌더링
                     const uiSection = document.createElement('div');
                     uiSection.className = 'page-section';
                     uiSection.id = `ui-${screen.id}`;
@@ -234,20 +354,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                             </div>
                         </div>
                         <div class="screen-container">
-                            <div class="screen-content">${contentHtml}</div>
+                            <div class="screen-content" id="content-${screen.id}">
+                                ${contentHtml}
+                                <div class="local-hotspots" style="position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 1000;"></div>
+                            </div>
                         </div>
                     `;
                     canvasEl.appendChild(uiSection);
 
-// 2. 우측 명세 패널 렌더링
+                    // 우측 명세 패널 렌더링 (기존 동일)
                     const specSection = document.createElement('div');
                     specSection.className = 'spec-page-section';
                     specSection.id = `spec-${screen.id}`;
-                    
-                    // 마크다운 원본의 'Detailed Policy'를 'Description'으로 즉석 치환
                     const processedDescription = screen.description.replace(/##\s*Detailed Policy/ig, '## Description');
                     
-                    // 제목 밑에 속성(메타데이터)을 깔끔한 박스 형태로 추가
                     specSection.innerHTML = `
                         <h2 style="margin-bottom: 12px; font-size: 20px;">${screen.title}</h2>
                         <div style="margin-bottom: 24px; padding: 12px 16px; background-color: #21262d; border-radius: 6px; border: 1px solid #30363d; font-size: 13px; line-height: 1.6;">
@@ -263,48 +383,62 @@ document.addEventListener('DOMContentLoaded', async () => {
                     specWrapperEl.appendChild(specSection);
                 });
 
-                // 파싱된 명세 섹션(h3)에 인터랙션 적용
                 processSpecSections();
                 
-                // 핫스팟 업데이트 (모든 렌더링이 끝난 후 실행)
                 setTimeout(() => {
                     updateAllHotspots();
                 }, 100);
             }
 
-            // [변경점 3] 모든 페이지의 핫스팟 렌더링
+            // [변경점 3] 각 화면 내부의 로컬 레이어에 핫스팟 렌더링
             function updateAllHotspots() {
-                hotspotLayerEl.innerHTML = '';
-                document.querySelectorAll('.screen-container').forEach(container => {
-                    const hotspotTargets = container.querySelectorAll('[data-hotspot]');
+                document.querySelectorAll('.page-section').forEach(section => {
+                    const screenContent = section.querySelector('.screen-content');
+                    const hotspotsContainer = section.querySelector('.local-hotspots');
+                    if (!screenContent || !hotspotsContainer) return;
+
+                    hotspotsContainer.innerHTML = ''; 
+                    const hotspotTargets = screenContent.querySelectorAll('[data-hotspot]');
+                    
                     hotspotTargets.forEach(targetEl => {
                         const id = targetEl.dataset.hotspot;
                         const btn = document.createElement('button');
                         btn.className = 'hotspot-btn';
                         btn.dataset.id = id;
                         btn.textContent = id;
-                        hotspotLayerEl.appendChild(btn);
+                        hotspotsContainer.appendChild(btn);
                     });
                 });
 
                 if (resizeObserver) resizeObserver.disconnect();
                 resizeObserver = new ResizeObserver(updateHotspotPositions);
-                resizeObserver.observe(document.querySelector('.canvas-wrapper'));
+                // 캔버스 전체가 아닌 개별 화면들의 크기 변화를 감지
+                document.querySelectorAll('.screen-content').forEach(el => resizeObserver.observe(el));
                 updateHotspotPositions();
             }
 
+            // [변경점 4] 내부 스크롤에 맞춘 상대 좌표 계산
             function updateHotspotPositions() {
-                const canvasRect = canvasEl.getBoundingClientRect();
-                document.querySelectorAll('.screen-container [data-hotspot]').forEach(targetEl => {
-                    const id = targetEl.dataset.hotspot;
-                    const hotspotBtn = hotspotLayerEl.querySelector(`.hotspot-btn[data-id="${id}"]`);
-                    if (hotspotBtn) {
-                        const targetRect = targetEl.getBoundingClientRect();
-                        const top = (targetRect.top - canvasRect.top) + (targetRect.height / 2);
-                        const left = (targetRect.left - canvasRect.left) + (targetRect.width / 2);
-                        hotspotBtn.style.top = `${top}px`;
-                        hotspotBtn.style.left = `${left}px`;
-                    }
+                document.querySelectorAll('.page-section').forEach(section => {
+                    const screenContent = section.querySelector('.screen-content');
+                    if (!screenContent) return;
+
+                    const contentRect = screenContent.getBoundingClientRect();
+                    
+                    screenContent.querySelectorAll('[data-hotspot]').forEach(targetEl => {
+                        const id = targetEl.dataset.hotspot;
+                        const hotspotBtn = screenContent.querySelector(`.hotspot-btn[data-id="${id}"]`);
+                        if (hotspotBtn) {
+                            const targetRect = targetEl.getBoundingClientRect();
+                            
+                            // 마법의 계산식: (현재요소 위치 - 스크롤창 위치) + 현재까지 스크롤한 양
+                            const top = (targetRect.top - contentRect.top) + screenContent.scrollTop + (targetRect.height / 2);
+                            const left = (targetRect.left - contentRect.left) + screenContent.scrollLeft + (targetRect.width / 2);
+                            
+                            hotspotBtn.style.top = `${top}px`;
+                            hotspotBtn.style.left = `${left}px`;
+                        }
+                    });
                 });
             }
 
@@ -345,30 +479,25 @@ function processSpecSections() {
                     }
                 });
             }
-
-            // [복구됨] 상호작용 하이라이트 및 스크롤 함수
             function highlightAndScroll(id) {
-                // 기존 하이라이트 초기화
                 document.querySelectorAll('.hotspot-btn.highlighted, .spec-section.highlighted').forEach(el => el.classList.remove('highlighted'));
                 
                 const specElement = document.getElementById(`spec-item-${id}`);
-                const hotspotElement = hotspotLayerEl.querySelector(`.hotspot-btn[data-id="${id}"]`);
+                // 전역 레이어가 없어졌으므로 document 전체에서 핫스팟을 찾음
+                const hotspotElement = document.querySelector(`.hotspot-btn[data-id="${id}"]`);
 
-                // 우측 명세 패널 스크롤 및 하이라이트
                 if (specElement) {
                     specElement.classList.add('highlighted');
                     specElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-                
-                // 좌측 캔버스 스크롤 및 하이라이트
                 if (hotspotElement) {
                     hotspotElement.classList.add('highlighted');
                     hotspotElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
             }
 
-            // [복구됨] 클릭 이벤트 리스너
-            hotspotLayerEl.addEventListener('click', e => {
+            // [이벤트 리스너 변경] 전역 레이어가 아닌 canvas 영역 전체에서 클릭 감지
+            canvasEl.addEventListener('click', e => {
                 const hotspotBtn = e.target.closest('.hotspot-btn');
                 if (hotspotBtn) highlightAndScroll(hotspotBtn.dataset.id);
             });
