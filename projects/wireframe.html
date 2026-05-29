@@ -33,46 +33,68 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 24px;
+            padding: 0 16px;
             height: 56px;
             border-bottom: 1px solid var(--border-color);
             flex-shrink: 0;
             background-color: var(--bg-surface);
         }
 
-        .nav-links { display: flex; align-items: center; gap: 24px; }
+        .nav-links { display: flex; align-items: center; gap: 16px; }
         .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
         .nav-link:hover { color: var(--text-primary); }
 
+        .header-btn {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+            border: 1px solid #3a3a3a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-btn:hover { background-color: #3a3a3a; }
+        .header-btn.active { background-color: rgba(0, 255, 136, 0.15); color: var(--accent-primary); border-color: var(--accent-primary); }
+
         .main-container { display: flex; flex-grow: 1; height: calc(100vh - 56px); }
         
-        .page-sidebar { width: 280px; border-right: 1px solid var(--border-color); padding: 20px; overflow-y: auto; flex-shrink: 0; }
-        .page-sidebar h2 { font-size: 16px; margin-bottom: 15px; }
-        .page-list-item { display: block; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; cursor: pointer; transition: background-color 0.2s; font-size: 14px; }
+        .page-sidebar { width: 280px; padding: 20px; overflow-y: auto; flex-shrink: 0; transition: width 0.3s ease, padding 0.3s ease; }
+        .page-sidebar.collapsed { width: 0 !important; padding: 0 !important; overflow: hidden; border: none; }
+        .page-sidebar h2 { font-size: 16px; margin-bottom: 15px; white-space: nowrap; }
+        .page-list-item { display: block; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; cursor: pointer; transition: background-color 0.2s; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .page-list-item:hover { background-color: var(--bg-surface); }
         .page-list-item.active { background-color: #0164F9; color: #fff; }
-        /* 1. 래퍼에서 가로 스크롤을 허용하여 UI 찌그러짐 방지 */
-        .page-section { 
-            margin-bottom: 80px; 
-            position: relative; 
-            scroll-margin-top: 40px; 
-            overflow-x: auto; 
-        }
 
-        .canvas-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: auto; background-color: #000; position: relative; }
+        .resizer {
+            width: 4px;
+            background-color: var(--border-color);
+            cursor: col-resize;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+            z-index: 10;
+        }
+        .resizer:hover, .resizer.dragging { background-color: var(--accent-primary); width: 6px; margin: 0 -1px; }
+        .resizer.hidden { display: none; }
+
+        .canvas-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: auto; background-color: #000; position: relative; scroll-behavior: smooth; }
         #canvas { padding: 40px; width: 100%; }
-/* 2. 스크린 컨테이너 (실제 브라우저 창처럼 디자인) */
-.screen-container { 
+
+        .page-section { margin-bottom: 80px; position: relative; scroll-margin-top: 40px; overflow-x: auto; }
+
+        .screen-container { 
             border: 1px solid #30363d; 
             border-radius: 10px; 
             overflow: hidden; 
-            background-color: #ffffff; /* 화면 내부는 흰색 배경으로 리셋 (다크모드 간섭 방지) */
-            color: #1a1a1a; /* 텍스트도 기본 검정으로 리셋 */
-            min-width: 1024px; /* 핵심 1: 아무리 창이 좁아져도 데스크탑 최소 너비 보장 */
+            background-color: #ffffff; 
+            color: #1a1a1a; 
+            min-width: 1024px; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        /* 3. 브라우저 상단 헤더 (Mac OS 신호등 스타일 적용) */
         .screen-header { 
             background-color: #21262d; 
             color: #adbac7; 
@@ -87,7 +109,6 @@
             content: '';
             display: inline-block;
             width: 52px; height: 12px;
-            /* Mac OS 스타일의 빨강, 노랑, 초록 버튼 */
             background-image: radial-gradient(circle, #ff5f56 6px, transparent 6px),
                               radial-gradient(circle, #ffbd2e 6px, transparent 6px),
                               radial-gradient(circle, #27c93f 6px, transparent 6px);
@@ -97,95 +118,84 @@
             margin-right: 15px;
         }
 
-        /* 4. 실제 화면 컨텐츠 영역 */
-        .screen-content { 
-            position: relative; 
-            aspect-ratio: 16 / 9; /* 핵심 2: 대시보드 황금 비율 16:9 강제 유지 */
-            width: 100%; 
-            overflow: auto; /* 내용이 세로로 길어지면 내부에서 스크롤 생성 */
-        }
-
+        .screen-content { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: auto; }
 
         #hotspot-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
-        .hotspot-btn { pointer-events: all; position: absolute; width: 28px; height: 28px; border-radius: 50%; background-color: rgba(0, 255, 136, 0.8); color: var(--bg-primary); font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); transition: all 0.2s ease; z-index: 1000; transform: translate(-50%, -50%); }
-        .hotspot-btn:hover { transform: translate(-50%, -50%) scale(1.2); }
-        .hotspot-btn.highlighted { background-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--bg-surface), 0 0 0 6px var(--accent-primary); transform: translate(-50%, -50%) scale(1.2); }
+        
+        body.hide-hotspots .hotspot-btn { display: none !important; }
 
-        .spec-panel { width: 450px; flex-shrink: 0; background-color: var(--bg-surface); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; }
-        .spec-content-wrapper { padding: 24px; overflow-y: auto; flex-grow: 1; }
+        .hotspot-btn { 
+            pointer-events: all; position: absolute; width: 28px; height: 28px; border-radius: 50%; 
+            background-color: rgba(0, 255, 136, 0.35); 
+            color: #ffffff; font-weight: bold; font-size: 14px; 
+            display: flex; align-items: center; justify-content: center; cursor: pointer; 
+            border: 1.5px solid rgba(255, 255, 255, 0.6); 
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); 
+            transition: all 0.2s ease; z-index: 1000; transform: translate(-50%, -50%); 
+        }
+        .hotspot-btn:hover { transform: translate(-50%, -50%) scale(1.2); background-color: rgba(0, 255, 136, 0.6); }
+        .hotspot-btn.highlighted { 
+            background-color: rgba(0, 255, 136, 0.6); 
+            box-shadow: 0 0 0 3px rgba(26,26,26,0.6), 0 0 0 5px var(--accent-primary); 
+            transform: translate(-50%, -50%) scale(1.2); 
+            border-color: #fff;
+        }
+
+        .spec-panel { width: 450px; flex-shrink: 0; background-color: var(--bg-surface); display: flex; flex-direction: column; transition: width 0.3s ease, padding 0.3s ease; }
+        .spec-panel.collapsed { width: 0 !important; overflow: hidden; }
+        .spec-content-wrapper { padding: 24px; overflow-y: auto; flex-grow: 1; scroll-behavior: smooth; }
+        .spec-page-section { margin-bottom: 80px; padding-bottom: 40px; border-bottom: 1px dashed var(--border-color); scroll-margin-top: 40px; }
         .spec-section { padding: 10px; margin: 0 -10px 15px -10px; border-radius: 8px; transition: background-color 0.2s ease, border-color 0.2s ease; border: 1px solid transparent; cursor: pointer; }
         .spec-section:hover { background-color: rgba(0, 255, 136, 0.05); }
         .spec-section.highlighted { background-color: rgba(0, 255, 136, 0.15); border-color: var(--accent-primary); }
-	/* --- Multi-view 추가 스타일 --- */
-        .page-section { margin-bottom: 80px; position: relative; scroll-margin-top: 40px; }
-        .page-meta-card {
-            background-color: #161B22; border: 1px solid var(--border-color);
-            border-radius: 8px 8px 0 0; padding: 15px 20px; border-bottom: none;
-        }
+
+        .page-meta-card { background-color: #161B22; border: 1px solid var(--border-color); border-radius: 8px 8px 0 0; padding: 15px 20px; border-bottom: none; }
         .meta-top { margin-bottom: 12px; font-size: 15px; font-weight: 600; color: #58a6ff; }
         .meta-bottom { display: flex; gap: 15px; font-size: 12px; color: var(--text-secondary); }
         .meta-badge { background-color: #21262d; padding: 4px 8px; border-radius: 4px; border: 1px solid #30363d; }
-        
-        /* 캔버스와 명세 영역이 동시에 스크롤 되도록 변경 */
-        .canvas-wrapper { scroll-behavior: smooth; }
-        .spec-content-wrapper { scroll-behavior: smooth; }
-        .spec-page-section { margin-bottom: 80px; padding-bottom: 40px; border-bottom: 1px dashed var(--border-color); scroll-margin-top: 40px; }
 
-        /* --- Overview & Changelog 모달 스타일 --- */
-        .btn-changelog {
-            width: 100%; padding: 12px; margin-bottom: 24px;
-            background-color: #238636; color: #ffffff; border: none;
-            border-radius: 6px; font-weight: 600; font-size: 14px;
-            cursor: pointer; transition: background-color 0.2s;
-            display: flex; justify-content: center; align-items: center; gap: 8px;
-        }
+        .btn-changelog { width: 100%; padding: 12px; margin-bottom: 24px; background-color: #238636; color: #ffffff; border: none; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; white-space: nowrap; }
         .btn-changelog:hover { background-color: #2ea043; }
 
-        #overview-layer {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(10, 10, 10, 0.95); backdrop-filter: blur(5px);
-            z-index: 2000; display: none; flex-direction: column; align-items: center;
-            overflow-y: auto; padding: 60px 20px; opacity: 0; transition: opacity 0.3s ease;
-        }
+        #overview-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 10, 10, 0.95); backdrop-filter: blur(5px); z-index: 2000; display: none; flex-direction: column; align-items: center; overflow-y: auto; padding: 60px 20px; opacity: 0; transition: opacity 0.3s ease; }
         #overview-layer.active { display: flex; opacity: 1; }
-        
-        .overview-content {
-            width: 100%; max-width: 800px; background-color: var(--bg-surface);
-            padding: 50px; border-radius: 12px; border: 1px solid var(--border-color);
-            line-height: 1.6; color: var(--text-primary); position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
+        .overview-content { width: 100%; max-width: 800px; background-color: var(--bg-surface); padding: 50px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.6; color: var(--text-primary); position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
         .overview-content h1 { font-size: 28px; color: #58a6ff; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
         .overview-content h2 { font-size: 20px; margin-top: 30px; margin-bottom: 15px; color: #ffffff; }
         .overview-content h3 { font-size: 16px; margin-top: 20px; margin-bottom: 10px; color: #adbac7; }
         .overview-content ul { margin-left: 20px; margin-bottom: 20px; color: var(--text-secondary); }
         .overview-content li { margin-bottom: 6px; }
-        
-        .close-overview {
-            position: absolute; top: 20px; right: 30px; background: none; 
-            border: 1px solid var(--border-color); color: var(--text-secondary); 
-            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; 
-            background-color: var(--bg-primary); transition: all 0.2s;
-        }
+        .close-overview { position: absolute; top: 20px; right: 30px; background: none; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; background-color: var(--bg-primary); transition: all 0.2s; }
         .close-overview:hover { color: #fff; border-color: #fff; }
     </style>
 </head>
 <body>
     <header class="header-bar">
         <div class="nav-links">
+            <button id="btn-toggle-sidebar" class="header-btn">◀ 사이드바</button>
             <a href="../index.html" class="nav-link">Home</a>
             <a href="#" id="dashboard-link" class="nav-link">Dashboard</a>
+        </div>
+        <div class="nav-links">
+            <button id="btn-toggle-hotspots" class="header-btn">🎯 번호 끄기</button>
+            <button id="btn-toggle-spec" class="header-btn">명세서 ▶</button>
         </div>
     </header>
 
     <main class="main-container">
         <div class="page-sidebar" id="page-sidebar"></div>
+        <div class="resizer" id="resizer-left"></div>
+
         <div class="canvas-wrapper">
             <div id="canvas"></div>
         </div>
-        <aside class="spec-panel">
+
+        <div class="resizer" id="resizer-right"></div>
+        <aside class="spec-panel" id="spec-panel">
             <div class="spec-content-wrapper" id="spec-content-wrapper"></div>
         </aside>
+
         <div id="overview-layer">
             <div class="overview-content">
                 <button class="close-overview" id="btn-close-overview">✕ 닫기</button>
@@ -195,20 +205,25 @@
     </main>
 
     <script>
-document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             const specWrapperEl = document.getElementById('spec-content-wrapper');
             const dashboardLinkEl = document.getElementById('dashboard-link');
             const canvasEl = document.getElementById('canvas');
-            const hotspotLayerEl = document.getElementById('hotspot-layer');
             const pageSidebarEl = document.getElementById('page-sidebar');
+            const specPanelEl = document.getElementById('spec-panel');
             const overviewLayerEl = document.getElementById('overview-layer');
             const overviewMarkdownContentEl = document.getElementById('overview-markdown-content');
             const btnCloseOverview = document.getElementById('btn-close-overview');
 
+            const btnToggleSidebar = document.getElementById('btn-toggle-sidebar');
+            const btnToggleSpec = document.getElementById('btn-toggle-spec');
+            const btnToggleHotspots = document.getElementById('btn-toggle-hotspots');
+            const resizerLeft = document.getElementById('resizer-left');
+            const resizerRight = document.getElementById('resizer-right');
+
             let screens = [];
             let resizeObserver;
 
-            // URL 파라미터 확인 (기존 동일)
             const params = new URLSearchParams(window.location.search);
             const projectId = params.get('project');
             if (!projectId) {
@@ -218,6 +233,79 @@ document.addEventListener('DOMContentLoaded', async () => {
             dashboardLinkEl.href = `./dashboard.html?project=${projectId}`;
             document.title = `${projectId} - Wireframe Viewer`;
 
+            btnToggleSidebar.addEventListener('click', () => {
+                pageSidebarEl.classList.toggle('collapsed');
+                resizerLeft.classList.toggle('hidden');
+                btnToggleSidebar.textContent = pageSidebarEl.classList.contains('collapsed') ? '▶ 사이드바' : '◀ 사이드바';
+                setTimeout(updateHotspotPositions, 350);
+            });
+
+            btnToggleSpec.addEventListener('click', () => {
+                specPanelEl.classList.toggle('collapsed');
+                resizerRight.classList.toggle('hidden');
+                btnToggleSpec.textContent = specPanelEl.classList.contains('collapsed') ? '명세서 ◀' : '명세서 ▶';
+                setTimeout(updateHotspotPositions, 350);
+            });
+
+            btnToggleHotspots.addEventListener('click', () => {
+                document.body.classList.toggle('hide-hotspots');
+                const isHidden = document.body.classList.contains('hide-hotspots');
+                btnToggleHotspots.textContent = isHidden ? '🎯 번호 켜기' : '🎯 번호 끄기';
+                if(isHidden) btnToggleHotspots.classList.add('active');
+                else btnToggleHotspots.classList.remove('active');
+            });
+
+            let isResizingLeft = false;
+            let isResizingRight = false;
+
+            resizerLeft.addEventListener('mousedown', (e) => {
+                isResizingLeft = true;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                resizerLeft.classList.add('dragging');
+                pageSidebarEl.style.transition = 'none';
+            });
+
+            resizerRight.addEventListener('mousedown', (e) => {
+                isResizingRight = true;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                resizerRight.classList.add('dragging');
+                specPanelEl.style.transition = 'none';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isResizingLeft && !isResizingRight) return;
+                if (isResizingLeft) {
+                    let newWidth = e.clientX;
+                    if (newWidth < 150) newWidth = 150;
+                    if (newWidth > 600) newWidth = 600;
+                    pageSidebarEl.style.width = `${newWidth}px`;
+                }
+                if (isResizingRight) {
+                    let newWidth = document.body.clientWidth - e.clientX;
+                    if (newWidth < 250) newWidth = 250;
+                    if (newWidth > 800) newWidth = 800;
+                    specPanelEl.style.width = `${newWidth}px`;
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isResizingLeft) {
+                    isResizingLeft = false;
+                    resizerLeft.classList.remove('dragging');
+                    pageSidebarEl.style.transition = ''; 
+                }
+                if (isResizingRight) {
+                    isResizingRight = false;
+                    resizerRight.classList.remove('dragging');
+                    specPanelEl.style.transition = '';
+                }
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+                updateHotspotPositions();
+            });
+
             try {
                 const response = await fetch(`./${projectId}/specs/ui_spec.md`);
                 if (!response.ok) throw new Error(`File not found`);
@@ -225,8 +313,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 
                 screens = parseSpecFile(markdown);
                 renderPageList(screens);
-                renderAllPages(screens); // 단일 렌더링 대신 전체 렌더링 실행
-                setupScrollSpy(); // 스크롤 시 사이드바 활성화 연동
+                renderAllPages(screens);
+                setupScrollSpy();
 
             } catch (error) {
                 console.error('Error:', error);
@@ -251,28 +339,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 pages.forEach((page, index) => {
                     const content = page.rawLines.join('\n');
-                    page.id = `page-${index}`; // 심플하게 인덱스로 ID 부여
+                    page.id = `page-${index}`; 
                     
-                    // 메타데이터 정밀 추출 (Condition, Depth, Role, Action)
                     const extractMeta = (keyword) => {
                         const regex = new RegExp(`\\*\\*${keyword}:\\*\\*\\s*([^|\\n]*)`, 'i');
                         const match = content.match(regex);
                         return match ? match[1].trim() : '-';
                     };
                     
-                    page.condition = extractMeta('Condition') !== '-' ? extractMeta('Condition') : extractMeta('State'); // 하위 호환성
+                    page.condition = extractMeta('Condition') !== '-' ? extractMeta('Condition') : extractMeta('State');
                     page.depth = extractMeta('Depth');
                     page.role = extractMeta('Role');
                     page.action = extractMeta('Action');
                     
-                    // HTML 및 정책 추출
                     const htmlRegex = /```html\s*([\s\S]*?)```/i;
                     const htmlMatch = content.match(htmlRegex);
                     page.html = htmlMatch ? htmlMatch[1].trim() : '';
                     
                     let description = content;
                     if (htmlMatch) description = description.replace(htmlMatch[0], '');
-                    // 메타데이터 줄 통째로 삭제 (디스크립션 창 정리)
                     description = description.replace(/.*\*\*(State|Condition|Depth|Role|Action):\*\*.*\n?/ig, '');
                     description = description.replace(/##\s*UI Rendering\s*\n?/ig, '');
                     page.description = description.trim();
@@ -280,15 +365,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return pages;
             }
 
-// [변경점 1] 사이드바 렌더링 (버튼명 수정)
             function renderPageList(screens) {
-                // 사이드바 최상단에 업데이트 이력 버튼 추가
                 pageSidebarEl.innerHTML = `
                     <button class="btn-changelog" id="btn-show-overview">🚀 업데이트 & 수정 이력</button>
                     <h2>페이지 목록</h2>
                 `;
-                
-                // 모달 띄우기 이벤트 연동
                 document.getElementById('btn-show-overview').addEventListener('click', loadAndShowOverview);
 
                 screens.forEach((screen, index) => {
@@ -305,13 +386,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
 
-// changelog.md 파일을 파싱해서 모달에 띄우는 함수
-async function loadAndShowOverview() {
+            async function loadAndShowOverview() {
                 try {
                     const response = await fetch(`./${projectId}/specs/changelog.md`);
                     if (!response.ok) throw new Error('File not found');
                     const markdown = await response.text();
-                    
                     overviewMarkdownContentEl.innerHTML = marked.parse(markdown);
                     overviewLayerEl.classList.add('active');
                 } catch (error) {
@@ -323,19 +402,12 @@ async function loadAndShowOverview() {
                 }
             }
 
-            // 모달 닫기 이벤트
-            btnCloseOverview.addEventListener('click', () => {
-                overviewLayerEl.classList.remove('active');
-            });
-            // 배경 클릭 시 모달 닫기
-            overviewLayerEl.addEventListener('click', (e) => {
-                if (e.target === overviewLayerEl) overviewLayerEl.classList.remove('active');
-            });
-// [변경점 2] 전체 페이지 무한 스크롤 형태로 렌더링
+            btnCloseOverview.addEventListener('click', () => { overviewLayerEl.classList.remove('active'); });
+            overviewLayerEl.addEventListener('click', (e) => { if (e.target === overviewLayerEl) overviewLayerEl.classList.remove('active'); });
+
             function renderAllPages(screens) {
                 canvasEl.innerHTML = '';
                 specWrapperEl.innerHTML = '';
-                // hotspotLayerEl.innerHTML = ''; (이제 전역 레이어는 사용하지 않음)
 
                 screens.forEach(screen => {
                     const uiSection = document.createElement('div');
@@ -362,7 +434,6 @@ async function loadAndShowOverview() {
                     `;
                     canvasEl.appendChild(uiSection);
 
-                    // 우측 명세 패널 렌더링 (기존 동일)
                     const specSection = document.createElement('div');
                     specSection.className = 'spec-page-section';
                     specSection.id = `spec-${screen.id}`;
@@ -384,13 +455,9 @@ async function loadAndShowOverview() {
                 });
 
                 processSpecSections();
-                
-                setTimeout(() => {
-                    updateAllHotspots();
-                }, 100);
+                setTimeout(() => { updateAllHotspots(); }, 100);
             }
 
-            // [변경점 3] 각 화면 내부의 로컬 레이어에 핫스팟 렌더링
             function updateAllHotspots() {
                 document.querySelectorAll('.page-section').forEach(section => {
                     const screenContent = section.querySelector('.screen-content');
@@ -412,12 +479,10 @@ async function loadAndShowOverview() {
 
                 if (resizeObserver) resizeObserver.disconnect();
                 resizeObserver = new ResizeObserver(updateHotspotPositions);
-                // 캔버스 전체가 아닌 개별 화면들의 크기 변화를 감지
-                document.querySelectorAll('.screen-content').forEach(el => resizeObserver.observe(el));
+                document.querySelectorAll('.screen-content, .canvas-wrapper').forEach(el => resizeObserver.observe(el));
                 updateHotspotPositions();
             }
 
-            // [변경점 4] 내부 스크롤에 맞춘 상대 좌표 계산
             function updateHotspotPositions() {
                 document.querySelectorAll('.page-section').forEach(section => {
                     const screenContent = section.querySelector('.screen-content');
@@ -430,8 +495,6 @@ async function loadAndShowOverview() {
                         const hotspotBtn = screenContent.querySelector(`.hotspot-btn[data-id="${id}"]`);
                         if (hotspotBtn) {
                             const targetRect = targetEl.getBoundingClientRect();
-                            
-                            // 마법의 계산식: (현재요소 위치 - 스크롤창 위치) + 현재까지 스크롤한 양
                             const top = (targetRect.top - contentRect.top) + screenContent.scrollTop + (targetRect.height / 2);
                             const left = (targetRect.left - contentRect.left) + screenContent.scrollLeft + (targetRect.width / 2);
                             
@@ -442,7 +505,6 @@ async function loadAndShowOverview() {
                 });
             }
 
-            // [추가 기능] 스크롤 시 사이드바 현재 위치 활성화 (Scroll Spy)
             function setupScrollSpy() {
                 const canvasWrapper = document.querySelector('.canvas-wrapper');
                 canvasWrapper.addEventListener('scroll', () => {
@@ -460,13 +522,13 @@ async function loadAndShowOverview() {
                 });
             }
 
-function processSpecSections() {
+            function processSpecSections() {
                 specWrapperEl.querySelectorAll('h3').forEach(h3 => {
                     const match = h3.textContent.match(/\[(\d+)\]/);
                     if (match) {
                         const id = match[1];
                         const section = document.createElement('div');
-                        section.id = `spec-item-${id}`; // 위치 추적을 위한 고유 ID (복구됨)
+                        section.id = `spec-item-${id}`; 
                         section.className = 'spec-section';
                         section.dataset.id = id;
                         h3.parentNode.insertBefore(section, h3);
@@ -479,11 +541,32 @@ function processSpecSections() {
                     }
                 });
             }
+
+            // [추가된 로직] 핫스팟 또는 명세서 클릭 시 하이라이트 및 스크롤
             function highlightAndScroll(id) {
+                // 패널이 닫혀있는지 확인 후 닫혀있다면 강제로 오픈
+                if (specPanelEl.classList.contains('collapsed')) {
+                    specPanelEl.classList.remove('collapsed');
+                    resizerRight.classList.remove('hidden');
+                    btnToggleSpec.textContent = '명세서 ▶';
+                    
+                    // 패널이 열리는 CSS 애니메이션 시간(약 300ms) 대기 후 스크롤 로직 실행
+                    setTimeout(() => {
+                        executeHighlight(id);
+                        updateHotspotPositions(); // 패널 크기 변경에 따른 핫스팟 위치 재계산
+                    }, 350);
+                    return;
+                }
+
+                // 패널이 이미 열려 있다면 즉시 실행
+                executeHighlight(id);
+            }
+
+            // 실제 하이라이트 및 스크롤을 처리하는 함수
+            function executeHighlight(id) {
                 document.querySelectorAll('.hotspot-btn.highlighted, .spec-section.highlighted').forEach(el => el.classList.remove('highlighted'));
                 
                 const specElement = document.getElementById(`spec-item-${id}`);
-                // 전역 레이어가 없어졌으므로 document 전체에서 핫스팟을 찾음
                 const hotspotElement = document.querySelector(`.hotspot-btn[data-id="${id}"]`);
 
                 if (specElement) {
@@ -496,12 +579,13 @@ function processSpecSections() {
                 }
             }
 
-            // [이벤트 리스너 변경] 전역 레이어가 아닌 canvas 영역 전체에서 클릭 감지
+            // 핫스팟(캔버스 내) 클릭 이벤트
             canvasEl.addEventListener('click', e => {
                 const hotspotBtn = e.target.closest('.hotspot-btn');
                 if (hotspotBtn) highlightAndScroll(hotspotBtn.dataset.id);
             });
 
+            // 명세서 패널 영역 클릭 이벤트
             specWrapperEl.addEventListener('click', e => {
                 const specSection = e.target.closest('.spec-section');
                 if (specSection) highlightAndScroll(specSection.dataset.id);

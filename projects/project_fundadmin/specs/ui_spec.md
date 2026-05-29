@@ -11,44 +11,106 @@
 
   <div class="flex flex-wrap items-center justify-between gap-6 px-8 py-4 border-b border-[rgba(79,94,114,0.32)]" data-hotspot="2">
     <div class="flex flex-wrap items-center gap-4">
-      <button type="button" class="inline-flex items-center gap-2 h-9 min-w-[220px] px-4 rounded-full bg-[rgba(79,94,114,0.28)] border border-[rgba(79,94,114,0.32)] text-[#f7f8fa] text-sm font-medium hover:bg-[rgba(79,94,114,0.4)] transition-colors" data-hotspot="2">
-        <span>㈜그린에너지파트너스</span>
-        <svg class="w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-      </button>
+      
+      <details class="relative group" data-hotspot="2">
+        <summary class="inline-flex items-center gap-2 h-9 min-w-[220px] px-4 rounded-full bg-[rgba(79,94,114,0.28)] border border-[rgba(79,94,114,0.32)] text-[#f7f8fa] text-sm font-medium hover:bg-[rgba(79,94,114,0.4)] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus:ring-1 focus:ring-[#2daeff]">
+          <span>㈜그린에너지파트너스</span>
+          <svg class="w-4 h-4 text-[rgba(160,176,197,0.7)] transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="absolute top-full left-0 mt-2 w-72 rounded-xl bg-[#1c2736] border border-[#4f5e72] shadow-2xl overflow-hidden z-50">
+          <div class="p-2 space-y-1">
+            <label class="flex flex-col px-3 py-2 rounded-lg bg-[rgba(27,140,227,0.16)] cursor-pointer">
+              <span class="text-sm font-medium text-[#2daeff]">㈜그린에너지파트너스</span>
+              <span class="text-xs text-[rgba(160,176,197,0.7)] mt-0.5">123-45-67890 (발전소 3개소)</span>
+            </label>
+            <label class="flex flex-col px-3 py-2 rounded-lg hover:bg-[rgba(79,94,114,0.28)] transition-colors cursor-pointer">
+              <span class="text-sm font-medium text-[rgba(199,208,222,0.88)]">㈜한국태양광솔루션</span>
+              <span class="text-xs text-[rgba(160,176,197,0.7)] mt-0.5">234-56-78901 (발전소 5개소)</span>
+            </label>
+            <label class="flex flex-col px-3 py-2 rounded-lg hover:bg-[rgba(79,94,114,0.28)] transition-colors cursor-pointer">
+              <span class="text-sm font-medium text-[rgba(199,208,222,0.88)]">㈜에너닷테크</span>
+              <span class="text-xs text-[rgba(160,176,197,0.7)] mt-0.5">345-67-89012 (발전소 1개소)</span>
+            </label>
+          </div>
+        </div>
+      </details>
+
       <span class="text-base" data-hotspot="2">
         <span class="text-[rgba(160,176,197,0.7)] mr-2">사업자등록번호</span>
         <span class="text-[rgba(199,208,222,0.88)]">123-45-67890</span>
       </span>
       <span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm" data-hotspot="2">발전소 3개소</span>
     </div>
-    <div class="flex items-center gap-2 rounded-lg bg-[rgba(79,94,114,0.15)] p-1" data-hotspot="3" role="tablist" aria-label="조회 단위">
-      <button type="button" role="tab" aria-selected="true" class="h-8 px-4 rounded-md bg-[#1b8ce3] text-white text-sm font-medium" data-hotspot="3">발전소 단위</button>
-      <button type="button" role="tab" aria-selected="false" class="h-8 px-4 rounded-md text-[rgba(160,176,197,0.7)] text-sm hover:text-[rgba(199,208,222,0.88)]" data-hotspot="3">법인 합산</button>
+    
+    <div class="flex items-center gap-1 rounded-lg bg-[rgba(79,94,114,0.15)] p-1" data-hotspot="3">
+      <label class="cursor-pointer">
+        <input type="radio" name="viewMode" class="peer sr-only" checked>
+        <div class="h-8 px-4 flex items-center justify-center rounded-md text-[rgba(160,176,197,0.7)] text-sm font-medium peer-checked:bg-[#1b8ce3] peer-checked:text-white hover:text-[rgba(199,208,222,0.88)] peer-checked:hover:text-white transition-colors">발전소 단위</div>
+      </label>
+      <label class="cursor-pointer">
+        <input type="radio" name="viewMode" class="peer sr-only">
+        <div class="h-8 px-4 flex items-center justify-center rounded-md text-[rgba(160,176,197,0.7)] text-sm font-medium peer-checked:bg-[#1b8ce3] peer-checked:text-white hover:text-[rgba(199,208,222,0.88)] peer-checked:hover:text-white transition-colors">법인 합산</div>
+      </label>
     </div>
   </div>
 
-  <nav class="flex items-center gap-1 px-8 border-b border-[rgba(79,94,114,0.32)] overflow-x-auto" data-hotspot="4" role="tablist" aria-label="발전소 선택">
-    <a href="#" class="px-4 py-2.5 text-sm font-medium text-[#2daeff] border-b-2 border-[#2daeff] whitespace-nowrap" data-hotspot="4">태양광 A (500kW)</a>
-    <a href="#" class="px-4 py-2.5 text-sm text-[rgba(160,176,197,0.7)] hover:text-[rgba(199,208,222,0.88)] whitespace-nowrap" data-hotspot="4">태양광 B (300kW)</a>
-    <a href="#" class="px-4 py-2.5 text-sm text-[rgba(160,176,197,0.7)] hover:text-[rgba(199,208,222,0.88)] whitespace-nowrap" data-hotspot="4">풍력 C (1.2MW)</a>
-    <a href="#" class="px-4 py-2.5 text-sm text-[rgba(160,176,197,0.7)] hover:text-[rgba(199,208,222,0.88)] whitespace-nowrap" data-hotspot="4">전체 발전소</a>
+  <nav class="flex items-center px-8 border-b border-[rgba(79,94,114,0.32)] overflow-x-auto gap-2" data-hotspot="4">
+    <label class="cursor-pointer relative">
+      <input type="radio" name="plantTab" class="peer sr-only" checked>
+      <div class="px-4 py-3 text-sm font-medium text-[rgba(160,176,197,0.7)] peer-checked:text-[#2daeff] hover:text-[rgba(199,208,222,0.88)] transition-colors whitespace-nowrap">태양광 A (500kW)</div>
+      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-[#2daeff] scale-x-0 peer-checked:scale-x-100 transition-transform origin-left"></div>
+    </label>
+    <label class="cursor-pointer relative">
+      <input type="radio" name="plantTab" class="peer sr-only">
+      <div class="px-4 py-3 text-sm font-medium text-[rgba(160,176,197,0.7)] peer-checked:text-[#2daeff] hover:text-[rgba(199,208,222,0.88)] transition-colors whitespace-nowrap">태양광 B (300kW)</div>
+      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-[#2daeff] scale-x-0 peer-checked:scale-x-100 transition-transform origin-left"></div>
+    </label>
+    <label class="cursor-pointer relative">
+      <input type="radio" name="plantTab" class="peer sr-only">
+      <div class="px-4 py-3 text-sm font-medium text-[rgba(160,176,197,0.7)] peer-checked:text-[#2daeff] hover:text-[rgba(199,208,222,0.88)] transition-colors whitespace-nowrap">풍력 C (1.2MW)</div>
+      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-[#2daeff] scale-x-0 peer-checked:scale-x-100 transition-transform origin-left"></div>
+    </label>
+    <label class="cursor-pointer relative">
+      <input type="radio" name="plantTab" class="peer sr-only">
+      <div class="px-4 py-3 text-sm font-medium text-[rgba(160,176,197,0.7)] peer-checked:text-[#2daeff] hover:text-[rgba(199,208,222,0.88)] transition-colors whitespace-nowrap">전체 발전소</div>
+      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-[#2daeff] scale-x-0 peer-checked:scale-x-100 transition-transform origin-left"></div>
+    </label>
   </nav>
 
   <main class="px-8 py-6 space-y-6">
     <section class="rounded-xl border border-[#4f5e72] bg-[#1c2736] px-5 py-4" data-hotspot="5">
       <div class="flex flex-wrap items-center justify-between gap-4">
+        
         <div class="flex flex-wrap items-center gap-2" data-hotspot="5">
-          <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[#1b8ce3] text-white text-sm" data-hotspot="5">월</button>
-          <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="5">분기</button>
-          <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="5">반기</button>
-          <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="5">연간</button>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilter" class="peer sr-only" checked>
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">월</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilter" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">분기</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilter" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">반기</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilter" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">연간</div>
+          </label>
         </div>
+
         <div class="flex items-center gap-3" data-hotspot="6">
           <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[rgba(160,176,197,0.7)] hover:bg-[rgba(79,94,114,0.28)]" aria-label="이전 기간" data-hotspot="6">‹</button>
-          <div class="relative" data-hotspot="6">
-            <input type="text" id="filter-date" name="filterDate" value="2026년 5월" readonly class="h-10 w-[160px] pl-3 pr-10 rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm text-center cursor-pointer focus:outline-none focus:border-[#2daeff]" data-hotspot="6" />
-            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgba(160,176,197,0.7)] pointer-events-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>
+          
+          <div class="relative w-[160px] h-10" data-hotspot="6">
+            <input type="month" id="filter-date" name="filterDate" value="2026-05" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+            <div class="absolute inset-0 flex items-center justify-center rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm pointer-events-none group-focus-within:border-[#2daeff]">
+              <span class="mr-6">2026년 5월</span>
+              <svg class="absolute right-3 w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>
+            </div>
           </div>
+
           <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[rgba(160,176,197,0.7)] hover:bg-[rgba(79,94,114,0.28)]" aria-label="다음 기간" data-hotspot="6">›</button>
           <span class="text-sm text-[rgba(160,176,197,0.7)]" data-hotspot="6">2026-05-01 – 2026-05-31</span>
         </div>
@@ -86,11 +148,22 @@
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
             <input type="search" id="search-keyword" name="searchKeyword" placeholder="항목·메모 검색" class="h-10 w-full pl-9 pr-3 rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm placeholder:text-[rgba(160,176,197,0.5)] focus:outline-none focus:border-[#2daeff] focus:ring-1 focus:ring-[#2daeff]" data-hotspot="10" />
           </div>
+          
           <div class="flex flex-wrap items-center gap-2" data-hotspot="10">
-            <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[#1b8ce3] text-white text-sm" data-hotspot="10">전체</button>
-            <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm" data-hotspot="10">매출</button>
-            <button type="button" class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm" data-hotspot="10">비용</button>
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilter" class="peer sr-only" checked>
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">전체</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilter" class="peer sr-only">
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">매출</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilter" class="peer sr-only">
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors">비용</div>
+            </label>
           </div>
+
           <button type="button" class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg border border-[rgba(79,94,114,0.48)] bg-transparent text-[rgba(199,208,222,0.88)] text-sm font-medium hover:bg-[rgba(79,94,114,0.16)] transition-colors" data-hotspot="9">
             + 수기 등록
           </button>
@@ -105,7 +178,7 @@
         <table class="w-full border-collapse text-sm min-w-[960px]" data-hotspot="11">
           <thead>
             <tr class="bg-[#2f3a4f] text-[rgba(199,208,222,0.88)]">
-              <th class="px-4 py-2.5 text-left font-normal w-10"><label class="group inline-flex items-center gap-2 cursor-pointer" for="checkbox-all"><input type="checkbox" id="checkbox-all" name="selectAll" class="sr-only" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736]"></span></label></th>
+              <th class="px-4 py-2.5 text-left font-normal w-10"><label class="group inline-flex items-center gap-2 cursor-pointer" for="checkbox-all"><input type="checkbox" id="checkbox-all" name="selectAll" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white hidden peer-checked:block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></th>
               <th class="px-4 py-2.5 text-left font-normal">구분</th>
               <th class="px-4 py-2.5 text-left font-normal">세부 항목</th>
               <th class="px-4 py-2.5 text-left font-normal">발전소</th>
@@ -118,7 +191,7 @@
           </thead>
           <tbody>
             <tr class="border-b border-[rgba(79,94,114,0.2)] hover:bg-[rgba(79,94,114,0.08)]" data-hotspot="11">
-              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-1"><input type="checkbox" id="checkbox-row-1" name="selectRow1" class="sr-only" /></label></td>
+              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-1"><input type="checkbox" id="checkbox-row-1" name="selectRow1" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></td>
               <td class="px-4 py-3"><span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(101,230,121,0.16)] text-[#65e679] text-sm">매출</span></td>
               <td class="px-4 py-3 text-left">SMP</td>
               <td class="px-4 py-3 text-left text-[rgba(160,176,197,0.7)]">태양광 A</td>
@@ -134,11 +207,21 @@
                 <button type="button" class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="13">세금계산서 보기</button>
               </td>
               <td class="px-4 py-3 text-center">
-                <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)]" aria-label="더보기"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg></button>
+                
+                <details class="relative group">
+                  <summary class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
+                  </summary>
+                  <div class="absolute right-0 top-full mt-1 w-32 rounded-lg bg-[#1c2736] border border-[#4f5e72] shadow-xl overflow-hidden z-40 text-left">
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.28)] transition-colors">내역 수정</button>
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[#ff4577] hover:bg-[rgba(255,69,119,0.12)] transition-colors">기록 삭제</button>
+                  </div>
+                </details>
+
               </td>
             </tr>
             <tr class="border-b border-[rgba(79,94,114,0.2)] hover:bg-[rgba(79,94,114,0.08)]" data-hotspot="11">
-              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-2"><input type="checkbox" id="checkbox-row-2" name="selectRow2" class="sr-only" /></label></td>
+              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-2"><input type="checkbox" id="checkbox-row-2" name="selectRow2" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></td>
               <td class="px-4 py-3"><span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(101,230,121,0.16)] text-[#65e679] text-sm">매출</span></td>
               <td class="px-4 py-3 text-left">REC</td>
               <td class="px-4 py-3 text-left text-[rgba(160,176,197,0.7)]">태양광 A</td>
@@ -154,11 +237,19 @@
                 <button type="button" class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="13">세금계산서 보기</button>
               </td>
               <td class="px-4 py-3 text-center">
-                <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)]" aria-label="더보기"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg></button>
+                <details class="relative group">
+                  <summary class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
+                  </summary>
+                  <div class="absolute right-0 top-full mt-1 w-32 rounded-lg bg-[#1c2736] border border-[#4f5e72] shadow-xl overflow-hidden z-40 text-left">
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.28)] transition-colors">내역 수정</button>
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[#ff4577] hover:bg-[rgba(255,69,119,0.12)] transition-colors">기록 삭제</button>
+                  </div>
+                </details>
               </td>
             </tr>
             <tr class="border-b border-[rgba(79,94,114,0.2)] hover:bg-[rgba(79,94,114,0.08)]" data-hotspot="11">
-              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-3"><input type="checkbox" id="checkbox-row-3" name="selectRow3" class="sr-only" /></label></td>
+              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-3"><input type="checkbox" id="checkbox-row-3" name="selectRow3" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></td>
               <td class="px-4 py-3"><span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(255,69,119,0.16)] text-[#ff4577] text-sm">비용</span></td>
               <td class="px-4 py-3 text-left">
                 사무수탁 수수료
@@ -176,10 +267,20 @@
               <td class="px-4 py-3 text-center" data-hotspot="13">
                 <button type="button" class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-[rgba(79,94,114,0.28)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="13">세금계산서 보기</button>
               </td>
-              <td class="px-4 py-3 text-center"><button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)]" aria-label="더보기"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg></button></td>
+              <td class="px-4 py-3 text-center">
+                <details class="relative group">
+                  <summary class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
+                  </summary>
+                  <div class="absolute right-0 top-full mt-1 w-32 rounded-lg bg-[#1c2736] border border-[#4f5e72] shadow-xl overflow-hidden z-40 text-left">
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.28)] transition-colors">내역 수정</button>
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[#ff4577] hover:bg-[rgba(255,69,119,0.12)] transition-colors">기록 삭제</button>
+                  </div>
+                </details>
+              </td>
             </tr>
             <tr class="border-b border-[rgba(255,69,119,0.32)] bg-[rgba(255,69,119,0.08)]" data-hotspot="15">
-              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-4"><input type="checkbox" id="checkbox-row-4" name="selectRow4" class="sr-only" /></label></td>
+              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-4"><input type="checkbox" id="checkbox-row-4" name="selectRow4" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></td>
               <td class="px-4 py-3"><span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(255,69,119,0.16)] text-[#ff4577] text-sm">비용</span></td>
               <td class="px-4 py-3 text-left text-[#ff4577]">전력비(공과금)</td>
               <td class="px-4 py-3 text-left">태양광 B</td>
@@ -194,10 +295,20 @@
               <td class="px-4 py-3 text-center" data-hotspot="13">
                 <button type="button" class="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-[#ffc107] text-[#ffc107] text-sm hover:bg-[rgba(255,193,7,0.12)]" data-hotspot="13">증빙 업로드</button>
               </td>
-              <td class="px-4 py-3 text-center"><button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)]" aria-label="더보기"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg></button></td>
+              <td class="px-4 py-3 text-center">
+                <details class="relative group">
+                  <summary class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
+                  </summary>
+                  <div class="absolute right-0 top-full mt-1 w-32 rounded-lg bg-[#1c2736] border border-[#4f5e72] shadow-xl overflow-hidden z-40 text-left">
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.28)] transition-colors">내역 수정</button>
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[#ff4577] hover:bg-[rgba(255,69,119,0.12)] transition-colors">기록 삭제</button>
+                  </div>
+                </details>
+              </td>
             </tr>
             <tr class="border-b border-[rgba(79,94,114,0.2)] hover:bg-[rgba(79,94,114,0.08)]" data-hotspot="11">
-              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-5"><input type="checkbox" id="checkbox-row-5" name="selectRow5" class="sr-only" /></label></td>
+              <td class="px-4 py-3"><label class="group inline-flex items-center cursor-pointer" for="checkbox-row-5"><input type="checkbox" id="checkbox-row-5" name="selectRow5" class="sr-only peer" /><span class="w-4 h-4 rounded border border-[rgba(79,94,114,0.48)] bg-[#1c2736] peer-checked:bg-[#2daeff] peer-checked:border-[#2daeff] flex items-center justify-center"><svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></span></label></td>
               <td class="px-4 py-3"><span class="inline-flex items-center h-6 px-2 rounded bg-[rgba(255,69,119,0.16)] text-[#ff4577] text-sm">비용</span></td>
               <td class="px-4 py-3 text-left">안전관리비</td>
               <td class="px-4 py-3 text-left text-[rgba(160,176,197,0.7)]">풍력 C</td>
@@ -212,7 +323,17 @@
               <td class="px-4 py-3 text-center" data-hotspot="13">
                 <button type="button" class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-[rgba(79,94,114,0.28)] text-sm" data-hotspot="13">고지서 보기</button>
               </td>
-              <td class="px-4 py-3 text-center"><button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)]" aria-label="더보기"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg></button></td>
+              <td class="px-4 py-3 text-center">
+                <details class="relative group">
+                  <summary class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.4)] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
+                  </summary>
+                  <div class="absolute right-0 top-full mt-1 w-32 rounded-lg bg-[#1c2736] border border-[#4f5e72] shadow-xl overflow-hidden z-40 text-left">
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[rgba(199,208,222,0.88)] hover:bg-[rgba(79,94,114,0.28)] transition-colors">내역 수정</button>
+                    <button type="button" class="w-full text-left px-4 py-2.5 text-sm text-[#ff4577] hover:bg-[rgba(255,69,119,0.12)] transition-colors">기록 삭제</button>
+                  </div>
+                </details>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -226,16 +347,6 @@
       </nav>
     </section>
   </main>
-
-  <aside class="fixed top-0 right-0 z-40 w-[420px] h-full border-l border-[#4f5e72] bg-[#1c2736] shadow-2xl flex flex-col hidden" id="evidence-viewer-panel" data-hotspot="13" aria-hidden="true">
-    <div class="flex items-center justify-between px-5 py-4 border-b border-[rgba(79,94,114,0.32)]">
-      <h2 class="text-lg font-medium text-[#f7f8fa]">증빙 서류 뷰어</h2>
-      <button type="button" class="w-8 h-8 flex items-center justify-center rounded-lg text-[rgba(160,176,197,0.7)] hover:bg-[rgba(79,94,114,0.28)]" aria-label="닫기">×</button>
-    </div>
-    <div class="flex-1 p-5 text-sm text-[rgba(160,176,197,0.7)] flex items-center justify-center border border-dashed border-[rgba(79,94,114,0.4)] m-5 rounded-lg">
-      세금계산서 / 고지서 PDF 미리보기 영역
-    </div>
-  </aside>
 </div>
 ```
 
@@ -338,10 +449,26 @@
 
   <div class="flex flex-wrap items-center justify-between gap-6 px-8 py-4 border-b border-[rgba(79,94,114,0.32)]" data-hotspot="17">
     <div class="flex items-center gap-4 flex-wrap" data-hotspot="17">
-      <button type="button" class="inline-flex items-center gap-2 h-9 min-w-[220px] px-4 rounded-full bg-[rgba(79,94,114,0.28)] border border-[rgba(79,94,114,0.32)] text-[#f7f8fa] text-sm font-medium hover:bg-[rgba(79,94,114,0.4)] transition-colors" data-hotspot="17">
-        <span data-hotspot="17">㈜그린에너지파트너스</span>
-        <svg class="w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-      </button>
+      
+      <details class="relative group" data-hotspot="17">
+        <summary class="inline-flex items-center gap-2 h-9 min-w-[220px] px-4 rounded-full bg-[rgba(79,94,114,0.28)] border border-[rgba(79,94,114,0.32)] text-[#f7f8fa] text-sm font-medium hover:bg-[rgba(79,94,114,0.4)] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus:ring-1 focus:ring-[#2daeff]">
+          <span data-hotspot="17">㈜그린에너지파트너스</span>
+          <svg class="w-4 h-4 text-[rgba(160,176,197,0.7)] transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="absolute top-full left-0 mt-2 w-72 rounded-xl bg-[#1c2736] border border-[#4f5e72] shadow-2xl overflow-hidden z-50">
+          <div class="p-2 space-y-1">
+            <label class="flex flex-col px-3 py-2 rounded-lg bg-[rgba(27,140,227,0.16)] cursor-pointer">
+              <span class="text-sm font-medium text-[#2daeff]">㈜그린에너지파트너스</span>
+              <span class="text-xs text-[rgba(160,176,197,0.7)] mt-0.5">123-45-67890 (발전소 3개소)</span>
+            </label>
+            <label class="flex flex-col px-3 py-2 rounded-lg hover:bg-[rgba(79,94,114,0.28)] transition-colors cursor-pointer">
+              <span class="text-sm font-medium text-[rgba(199,208,222,0.88)]">㈜한국태양광솔루션</span>
+              <span class="text-xs text-[rgba(160,176,197,0.7)] mt-0.5">234-56-78901 (발전소 5개소)</span>
+            </label>
+          </div>
+        </div>
+      </details>
+
       <span class="text-base" data-hotspot="17">
         <span class="text-[rgba(160,176,197,0.7)] mr-2" data-hotspot="17">사업자등록번호</span>
         <span class="text-[rgba(199,208,222,0.88)]" data-hotspot="17">123-45-67890</span>
@@ -351,34 +478,52 @@
       </span>
     </div>
 
-    <div class="flex items-center gap-2 rounded-lg bg-[rgba(79,94,114,0.15)] p-1" data-hotspot="18" role="tablist" aria-label="조회 단위">
-      <button type="button" role="tab" aria-selected="false" class="h-8 px-4 rounded-md text-[rgba(160,176,197,0.7)] text-sm hover:text-[rgba(199,208,222,0.88)]" data-hotspot="18">
-        발전소 단위
-      </button>
-      <button type="button" role="tab" aria-selected="true" class="h-8 px-4 rounded-md bg-[#1b8ce3] text-white text-sm font-medium" data-hotspot="18">
-        법인 합산
-      </button>
+    <div class="flex items-center gap-1 rounded-lg bg-[rgba(79,94,114,0.15)] p-1" data-hotspot="18" role="tablist" aria-label="조회 단위">
+      <label class="cursor-pointer">
+        <input type="radio" name="viewModeStateA" class="peer sr-only">
+        <div class="h-8 px-4 flex items-center justify-center rounded-md text-[rgba(160,176,197,0.7)] text-sm font-medium peer-checked:bg-[#1b8ce3] peer-checked:text-white hover:text-[rgba(199,208,222,0.88)] peer-checked:hover:text-white transition-colors" data-hotspot="18">발전소 단위</div>
+      </label>
+      <label class="cursor-pointer">
+        <input type="radio" name="viewModeStateA" class="peer sr-only" checked>
+        <div class="h-8 px-4 flex items-center justify-center rounded-md text-[rgba(160,176,197,0.7)] text-sm font-medium peer-checked:bg-[#1b8ce3] peer-checked:text-white hover:text-[rgba(199,208,222,0.88)] peer-checked:hover:text-white transition-colors" data-hotspot="18">법인 합산</div>
+      </label>
     </div>
   </div>
-
-  <!-- 발전소 1:N 선택 탭은 법인 합산 뷰에서 Hide -->
 
   <main class="px-8 py-6 space-y-6" data-hotspot="19">
     <section class="rounded-xl border border-[#4f5e72] bg-[#1c2736] px-5 py-4" data-hotspot="19">
       <div class="flex flex-wrap items-center justify-between gap-4" data-hotspot="19">
+        
         <div class="flex flex-wrap items-center gap-2" data-hotspot="19">
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[#1b8ce3] text-white text-sm" data-hotspot="19">월</button>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="19">분기</button>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="19">반기</button>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="19">연간</button>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilterStateA" class="peer sr-only" checked>
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="19">월</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilterStateA" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="19">분기</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilterStateA" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="19">반기</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="periodFilterStateA" class="peer sr-only">
+            <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="19">연간</div>
+          </label>
         </div>
 
         <div class="flex items-center gap-3" data-hotspot="19">
           <button class="w-8 h-8 flex items-center justify-center rounded-lg text-[rgba(160,176,197,0.7)] hover:bg-[rgba(79,94,114,0.28)]" data-hotspot="19" aria-label="이전 기간">‹</button>
-          <div class="relative" data-hotspot="19">
-            <input type="text" value="2026년 5월" readonly class="h-10 w-[160px] pl-3 pr-10 rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm text-center cursor-pointer focus:outline-none focus:border-[#2daeff]" data-hotspot="19" />
-            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgba(160,176,197,0.7)] pointer-events-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>
+          
+          <div class="relative w-[160px] h-10" data-hotspot="19">
+            <input type="month" id="filter-date-state-a" name="filterDateStateA" value="2026-05" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" data-hotspot="19" />
+            <div class="absolute inset-0 flex items-center justify-center rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm pointer-events-none group-focus-within:border-[#2daeff]">
+              <span class="mr-6">2026년 5월</span>
+              <svg class="absolute right-3 w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>
+            </div>
           </div>
+
           <button class="w-8 h-8 flex items-center justify-center rounded-lg text-[rgba(160,176,197,0.7)] hover:bg-[rgba(79,94,114,0.28)]" data-hotspot="19" aria-label="다음 기간">›</button>
           <span class="text-sm text-[rgba(160,176,197,0.7)]" data-hotspot="19">2026-05-01 – 2026-05-31</span>
         </div>
@@ -416,9 +561,22 @@
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgba(160,176,197,0.7)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
             <input type="search" placeholder="세부 항목 검색" class="h-10 w-full pl-9 pr-3 rounded-lg bg-[#1c2736] border border-[rgba(79,94,114,0.48)] text-[rgba(199,208,222,0.88)] text-sm placeholder:text-[rgba(160,176,197,0.5)] focus:outline-none focus:border-[#2daeff] focus:ring-1 focus:ring-[#2daeff]" data-hotspot="20" />
           </div>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[#1b8ce3] text-white text-sm" data-hotspot="20">전체</button>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="20">매출</button>
-          <button class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] text-sm hover:bg-[rgba(79,94,114,0.4)]" data-hotspot="20">비용</button>
+          
+          <div class="flex flex-wrap items-center gap-2" data-hotspot="20">
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilterStateA" class="peer sr-only" checked>
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="20">전체</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilterStateA" class="peer sr-only">
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="20">매출</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tableFilterStateA" class="peer sr-only">
+              <div class="inline-flex items-center h-8 px-3 rounded-full bg-[rgba(79,94,114,0.28)] text-[rgba(199,208,222,0.88)] peer-checked:bg-[#1b8ce3] peer-checked:text-white text-sm hover:bg-[rgba(79,94,114,0.4)] peer-checked:hover:bg-[#1b8ce3] transition-colors" data-hotspot="20">비용</div>
+            </label>
+          </div>
+
         </div>
       </div>
 
